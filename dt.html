@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhoneStore - Điện thoại chính hãng</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ffd966 0%, #ffe6b3 100%);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #b8860b;
+            text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.3);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #daa520;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8b6910;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        nav a:hover {
+            color: #b8860b;
+            text-decoration: underline;
+            text-underline-offset: 8px;
+        }
+
+        .cart-icon {
+            font-size: 1.3rem;
+            color: #b8860b;
+            cursor: pointer;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 50%;
+            box-shadow: 0 2px 10px rgba(218, 165, 32, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #fff5d6 0%, #ffffff 100%);
+            padding: 4rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #ffeb99;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            color: #b8860b;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #8b6910;
+            margin-bottom: 2rem;
+        }
+
+        .shop-now-btn {
+            background: #ffd700;
+            color: #8b6910;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .shop-now-btn:hover {
+            background: #ffcc00;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .hero-image {
+            width: 40%;
+        }
+
+        .hero-image img {
+            width: 100%;
+            filter: drop-shadow(0 10px 20px rgba(218, 165, 32, 0.3));
+        }
+
+        /* Categories */
+        .categories {
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .categories h2 {
+            color: #b8860b;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .categories h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #ffd966, #ffeb99);
+        }
+
+        .category-list {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .category-item {
+            background: linear-gradient(135deg, #fffcf0 0%, #ffffff 100%);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 2px solid #ffd966;
+            color: #b8860b;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-item:hover,
+        .category-item.active {
+            background: #ffd700;
+            color: #8b6910;
+            transform: scale(1.05);
+        }
+
+        /* Products Grid */
+        .products {
+            padding: 3rem 5%;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.15);
+            border: 1px solid #ffeb99;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            background: #fffcf0;
+            border-radius: 15px;
+            padding: 1rem;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-card h3 {
+            color: #b8860b;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: #8b6910;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+            margin-right: 10px;
+        }
+
+        .buy-btn {
+            background: #ffd700;
+            color: #8b6910;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        .buy-btn:hover {
+            background: #ffcc00;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .rating {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        /* Features */
+        .features {
+            background: linear-gradient(135deg, #fff9e6 0%, #fffcf0 100%);
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            border-top: 3px solid #ffeb99;
+            border-bottom: 3px solid #ffeb99;
+        }
+
+        .feature {
+            text-align: center;
+            color: #b8860b;
+        }
+
+        .feature i {
+            font-size: 3rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature p {
+            color: #8b6910;
+        }
+
+        /* Footer */
+        footer {
+            background: #fff9e6;
+            padding: 3rem 5% 1rem;
+            color: #8b6910;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #b8860b;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #8b6910;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #b8860b;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #ffeb99;
+            color: #b8860b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-image {
+                width: 80%;
+                margin-top: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .category-list {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-mobile-alt"></i>
+            PhoneStore
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Trang chủ</a></li>
+                <li><a href="#">Sản phẩm</a></li>
+                <li><a href="#">Khuyến mãi</a></li>
+                <li><a href="#">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Điện thoại chính hãng<br>Giá tốt nhất thị trường</h1>
+            <p>Sản phẩm mới nhất - Bảo hành 12 tháng - Miễn phí giao hàng</p>
+            <button class="shop-now-btn">Mua ngay <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="hero-image">
+            <img src="https://cdn.tgdd.vn/Products/Images/42/305658/iphone-15-pro-max-blue-thumb-600x600.jpg" alt="iPhone 15 Pro Max">
+        </div>
+    </section>
+
+    <section class="categories">
+        <h2>Danh mục sản phẩm</h2>
+        <div class="category-list">
+            <span class="category-item active">Tất cả</span>
+            <span class="category-item">iPhone</span>
+            <span class="category-item">Samsung</span>
+            <span class="category-item">Xiaomi</span>
+            <span class="category-item">OPPO</span>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="products-grid">
+            <!-- iPhone 15 Pro Max -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://cdn.tgdd.vn/Products/Images/42/305658/iphone-15-pro-max-blue-thumb-600x600.jpg" alt="iPhone 15 Pro Max">
+                </div>
+                <h3>iPhone 15 Pro Max</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="price">
+                    <span class="old-price">34.990.000đ</span>
+                    32.990.000đ
+                </div>
+                <button class="buy-btn">Thêm vào giỏ</button>
+            </div>
+
+            <!-- Samsung Galaxy S24 Ultra -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://cdn.tgdd.vn/Products/Images/42/325569/samsung-galaxy-s24-ultra-5g-thumb-600x600.jpg" alt="Samsung Galaxy S24 Ultra">
+                </div>
+                <h3>Samsung Galaxy S24 Ultra</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <div class="price">
+                    <span class="old-price">29.990.000đ</span>
+                    27.990.000đ
+                </div>
+                <button class="buy-btn">Thêm vào giỏ</button>
+            </div>
+
+            <!-- Xiaomi 14 Ultra -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://cdn.tgdd.vn/Products/Images/42/322462/xiaomi-14-ultra-thumb-600x600.jpg" alt="Xiaomi 14 Ultra">
+                </div>
+                <h3>Xiaomi 14 Ultra</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="price">
+                    <span class="old-price">24.990.000đ</span>
+                    22.990.000đ
+                </div>
+                <button class="buy-btn">Thêm vào giỏ</button>
+            </div>
+
+            <!-- iPhone 14 Pro -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://cdn.tgdd.vn/Products/Images/42/251876/iphone-14-pro-max-thumb-tim-600x600.jpg" alt="iPhone 14 Pro">
+                </div>
+                <h3>iPhone 14 Pro</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="price">
+                    <span class="old-price">26.990.000đ</span>
+                    24.990.000đ
+                </div>
+                <button class="buy-btn">Thêm vào giỏ</button>
+            </div>
+
+            <!-- Samsung Galaxy Z Fold5 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://cdn.tgdd.vn/Products/Images/42/309188/samsung-galaxy-z-fold5-thumb-600x600.jpg" alt="Samsung Galaxy Z Fold5">
+                </div>
+                <h3>Samsung Galaxy Z Fold5</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <div class="price">
+                    <span class="old-price">39.990.000đ</span>
+                    36.990.000đ
+                </div>
+                <button class="buy-btn">Thêm vào giỏ</button>
+            </div>
+
+            <!-- OPPO Find N3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://cdn.tgdd.vn/Products/Images/42/317582/oppo-find-n3-thumb-600x600.jpg" alt="OPPO Find N3">
+                </div>
+                <h3>OPPO Find N3</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="price">
+                    <span class="old-price">29.990.000đ</span>
+                    26.990.000đ
+                </div>
+                <button class="buy-btn">Thêm vào giỏ</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature">
+            <i class="fas fa-truck"></i>
+            <h3>Miễn phí vận chuyển</h3>
+            <p>Cho đơn hàng từ 5 triệu</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Bảo hành 12 tháng</h3>
+            <p>1 đổi 1 trong 30 ngày</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-credit-card"></i>
+            <h3>Thanh toán linh hoạt</h3>
+            <p>Trả góp 0% lãi suất</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-headset"></i>
+            <h3>Hỗ trợ 24/7</h3>
+            <p>Tư vấn tận tình</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>PhoneStore</h3>
+                <p>Địa chỉ: 123 Nguyễn Văn Cừ, Q.5, TP.HCM</p>
+                <p>Hotline: 1900 1234</p>
+                <p>Email: info@phonestore.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Về chúng tôi</h3>
+                <ul>
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Tuyển dụng</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Chính sách</h3>
+                <ul>
+                    <li><a href="#">Bảo hành</a></li>
+                    <li><a href="#">Đổi trả</a></li>
+                    <li><a href="#">Thanh toán</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Theo dõi</h3>
+                <div style="font-size: 1.5rem; color: #ffd700;">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram" style="margin-left: 15px;"></i>
+                    <i class="fab fa-youtube" style="margin-left: 15px;"></i>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 PhoneStore. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
